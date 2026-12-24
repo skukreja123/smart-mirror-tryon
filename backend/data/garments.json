@@ -1,0 +1,12 @@
+[
+  { "id": "tee-white", "name": "Everyday crew tee", "category": "top", "colour": "White", "price_pkr": 1890, "image_file": "tee-white.png" },
+  { "id": "tee-stripe", "name": "Striped tee", "category": "top", "colour": "Navy stripe", "price_pkr": 2190, "image_file": "tee-stripe.png" },
+  { "id": "shirt-blue", "name": "Oxford shirt", "category": "top", "colour": "Sky blue", "price_pkr": 3990, "image_file": "shirt-blue.png" },
+  { "id": "shirt-olive", "name": "Utility overshirt", "category": "top", "colour": "Olive", "price_pkr": 4990, "image_file": "shirt-olive.png" },
+  { "id": "hoodie-rust", "name": "Heavy hoodie", "category": "top", "colour": "Rust", "price_pkr": 4490, "image_file": "hoodie-rust.png" },
+  { "id": "kurta-ivory", "name": "Band collar kurta", "category": "top", "colour": "Ivory", "price_pkr": 5490, "image_file": "kurta-ivory.png" },
+  { "id": "kurta-teal", "name": "Festive kurta", "category": "top", "colour": "Deep teal", "price_pkr": 6990, "image_file": "kurta-teal.png" },
+  { "id": "jeans-indigo", "name": "Straight jeans", "category": "bottom", "colour": "Indigo", "price_pkr": 4990, "image_file": "jeans-indigo.png" },
+  { "id": "chino-sand", "name": "Slim chinos", "category": "bottom", "colour": "Sand", "price_pkr": 4290, "image_file": "chino-sand.png" },
+  { "id": "shalwar-white", "name": "Cotton shalwar", "category": "bottom", "colour": "White", "price_pkr": 2490, "image_file": "shalwar-white.png" }
+]

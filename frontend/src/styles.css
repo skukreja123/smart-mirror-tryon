@@ -1,0 +1,393 @@
+/* One stylesheet, in the order the screens appear.
+   Colours come from a fitting room: velvet curtain, brass rail, cool mirror light. */
+:root {
+  --velvet: #6b2356;
+  --velvet-dark: #3d1131;
+  --brass: #b98a2f;
+  --brass-light: #e9c978;
+  --wall: #dfe4ea;
+  --ink: #2a1830;
+  --ink-soft: #5d4d64;
+  --error: #a3172c;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  /* Everything is sized in rem, so it grows with the screen. */
+  font-size: clamp(14px, 2.1vmin, 48px);
+}
+
+body {
+  background: var(--wall);
+  color: var(--ink);
+  font-family: 'Familjen Grotesk Variable', system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+h1 {
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 0.2rem solid var(--brass);
+  outline-offset: 0.2rem;
+}
+
+.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* Buttons that name a key on the remote */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.4rem;
+  padding: 0.5rem 1.4rem 0.5rem 0.6rem;
+  border-radius: 1.7rem;
+  background: var(--white);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.action kbd {
+  min-width: 2.4rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 1.2rem;
+  background: var(--wall);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.action-main {
+  background: var(--velvet);
+  color: var(--white);
+}
+
+.action-main kbd {
+  background: var(--brass-light);
+  color: var(--ink);
+}
+
+.action:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Curtain */
+.curtain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.curtain-half {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50.2%;
+  background:
+    linear-gradient(to bottom, rgb(20 0 15 / 0.35), transparent 14%, transparent 75%, rgb(20 0 15 / 0.45)),
+    repeating-linear-gradient(
+      to right,
+      var(--velvet-dark) 0,
+      var(--velvet) 1.5rem,
+      #8a3672 2.2rem,
+      var(--velvet) 2.8rem,
+      var(--velvet-dark) 4rem
+    );
+  transition: transform 700ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.curtain-half + .curtain-half {
+  left: auto;
+  right: 0;
+}
+
+.curtain[data-closed='false'] .curtain-half {
+  transform: translateX(-101%);
+}
+
+.curtain[data-closed='false'] .curtain-half + .curtain-half {
+  transform: translateX(101%);
+}
+
+.curtain-label {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(86%, 34rem);
+  padding: 1.6rem;
+  transform: translate(-50%, -50%);
+  background: var(--velvet-dark);
+  color: var(--white);
+  font-size: 1.4rem;
+  text-align: center;
+  pointer-events: auto;
+}
+
+/* Welcome */
+.welcome {
+  position: relative;
+  height: 100dvh;
+}
+
+.welcome .curtain-label {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  padding: 3rem 2rem;
+}
+
+.welcome h1 {
+  font-size: 4rem;
+}
+
+.welcome .action-main {
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* Consent */
+.consent {
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+  min-height: 100dvh;
+  max-width: 46rem;
+  margin: auto;
+  padding: 2rem;
+}
+
+.consent h1 {
+  font-size: 3.4rem;
+}
+
+.consent ul {
+  display: grid;
+  gap: 0.8rem;
+  padding-left: 1.3rem;
+  font-size: 1.4rem;
+}
+
+.consent li::marker {
+  color: var(--brass);
+}
+
+/* Camera and fitting screens: picture beside the panel, or above it on a tall screen */
+.split {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+  height: 100dvh;
+  min-height: 0;
+  background: var(--ink);
+}
+
+.frame {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+.frame > video,
+.frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mirrored {
+  transform: scaleX(-1);
+}
+
+.outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--brass-light);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 3;
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  font-size: 14rem;
+  font-weight: 700;
+  text-shadow: 0 0 2rem rgb(42 24 48 / 0.8);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  min-width: 0;
+  min-height: 0;
+  padding: 1.6rem 2rem;
+}
+
+.panel-centred {
+  font-size: 1.3rem;
+}
+
+.note {
+  color: var(--ink-soft);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 1.6rem;
+  font-size: 1.2rem;
+}
+
+.filters button {
+  padding: 0.3rem 0;
+  border-bottom: 0.2rem solid transparent;
+  color: var(--ink-soft);
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: var(--velvet);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Clothes rail */
+.rail {
+  position: relative;
+  margin: 0 -2rem;
+}
+
+.rail::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0.7rem 0 auto;
+  height: 0.55rem;
+  background: linear-gradient(var(--brass-light), var(--brass) 55%, #7c5a17);
+}
+
+.rail-items {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding: 0.5rem 2rem 1.6rem;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.hanging {
+  position: relative;
+  flex: 0 0 10.5rem;
+  padding: 0;
+  opacity: 0.72;
+  transform-origin: top;
+  transition: transform 220ms ease-out, opacity 220ms ease-out;
+}
+
+.hanging[aria-pressed='true'] {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.hanging:focus-visible {
+  outline-offset: -0.3rem;
+}
+
+.hanging img {
+  display: block;
+  width: 100%;
+  margin-top: -1.3rem;
+}
+
+.hanger {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 48%;
+  margin: 0 auto;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.tag {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 1rem;
+  padding: 0.2rem 0.7rem;
+  background: var(--brass-light);
+  font-weight: 700;
+}
+
+.details {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 1.3rem;
+}
+
+.price {
+  font-weight: 700;
+}
+
+/* A TV standing upright, or a phone */
+@media (max-aspect-ratio: 1 / 1) {
+  .split {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+
+  .stage {
+    height: auto;
+  }
+
+  .panel {
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
