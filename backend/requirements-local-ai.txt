@@ -1,0 +1,3 @@
+# Only for TRY_ON_PROVIDER=local. Install PyTorch for your graphics card first:
+# see docs/AI_SETUP.md
+fashn-vton @ git+https://github.com/fashn-AI/fashn-vton-1.5.git@194a30deb69ebf9acc445a13a8695a0d85aa16ea

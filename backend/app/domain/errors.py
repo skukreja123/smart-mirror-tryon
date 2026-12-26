@@ -38,6 +38,11 @@ class PersonNotVisible(AppError):
     message = "Your body is not clear in the photo. Go back and take a new one inside the outline."
 
 
+class AiBusy(AppError):
+    code = "ai_busy"
+    message = "The AI is busy, or its free time for today is used up. Try again later."
+
+
 class TryOnFailed(AppError):
     code = "try_on_failed"
     message = "This item could not be shown. Try again, or pick another one."

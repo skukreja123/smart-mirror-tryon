@@ -11,6 +11,6 @@ export interface Garment {
 
 export interface Shop {
   garments: Garment[]
-  /** "demo" or "fashn". Decides what the consent screen must say. */
+  /** The AI in use: "demo", "huggingface", "local" or "fashn". Decides what the consent screen must say. */
   provider: string
 }

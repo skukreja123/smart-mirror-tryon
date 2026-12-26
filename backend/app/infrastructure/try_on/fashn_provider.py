@@ -5,25 +5,20 @@ FASHN works in two steps: we submit a job, then ask for its status until done.
 
 import asyncio
 import base64
-import io
 import logging
 from typing import Any
 
 import httpx
-from PIL import Image
 
 from app.domain.errors import AppError, PersonNotVisible, TryOnFailed
-from app.domain.models import Category, Garment
+from app.domain.models import Garment
+from app.infrastructure.try_on.fashn_names import CATEGORY_NAMES
+from app.infrastructure.try_on.images import encode_jpeg, flatten_on_white
 
 logger = logging.getLogger(__name__)
 
 API_URL = "https://api.fashn.ai/v1"
 IN_PROGRESS = {"starting", "in_queue", "processing"}
-CATEGORY_NAMES = {
-    Category.TOP: "tops",
-    Category.BOTTOM: "bottoms",
-    Category.ONE_PIECE: "one-pieces",
-}
 
 
 class FashnTryOnProvider:
@@ -44,7 +39,7 @@ class FashnTryOnProvider:
         self._client = client or httpx.AsyncClient(timeout=30)
 
     async def generate(self, photo: bytes, garment: Garment, garment_image: bytes) -> bytes:
-        cloth = await asyncio.to_thread(_on_white, garment_image)
+        cloth = await asyncio.to_thread(lambda: encode_jpeg(flatten_on_white(garment_image)))
         try:
             async with asyncio.timeout(self._timeout_seconds):
                 job_id = await self._submit(self._build_inputs(photo, garment, cloth))
@@ -109,16 +104,6 @@ def _error_name(response: httpx.Response) -> str:
         return str(response.json().get("error"))
     except (ValueError, AttributeError):
         return "unknown"
-
-
-def _on_white(image: bytes) -> bytes:
-    """Put a cut-out garment on white, because JPEG has no transparency."""
-    cutout = Image.open(io.BytesIO(image)).convert("RGBA")
-    flat = Image.new("RGB", cutout.size, "white")
-    flat.paste(cutout, mask=cutout)
-    output = io.BytesIO()
-    flat.save(output, "JPEG", quality=92)
-    return output.getvalue()
 
 
 def _to_data_uri(jpeg: bytes) -> str:

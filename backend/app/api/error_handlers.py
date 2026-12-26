@@ -13,6 +13,7 @@ STATUS_CODES: dict[type[errors.AppError], int] = {
     errors.PersonNotVisible: 422,
     errors.TryOnLimitReached: 429,
     errors.TryOnFailed: 502,
+    errors.AiBusy: 503,
 }
 
 

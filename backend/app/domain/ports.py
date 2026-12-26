@@ -39,5 +39,5 @@ class TryOnProvider(Protocol):
     name: str
 
     async def generate(self, photo: bytes, garment: Garment, garment_image: bytes) -> bytes:
-        """Return a JPEG. Raise PersonNotVisible or TryOnFailed on failure."""
+        """Return a JPEG. Raise PersonNotVisible, AiBusy or TryOnFailed on failure."""
         ...

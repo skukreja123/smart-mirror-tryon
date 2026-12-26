@@ -10,7 +10,9 @@ flowchart LR
     Backend --> Catalogue[(garments.json)]
     Backend --> Provider{Try-on provider}
     Provider --> Demo
-    Provider --> FASHN
+    Provider --> HF[Hugging Face]
+    Provider --> GPU[Own graphics card]
+    Provider --> FASHN[FASHN API]
 ```
 
 The frontend never talks to the AI, because that would expose the API key.
@@ -24,7 +26,7 @@ Requests go down through the layers. Each layer has one job.
 | `app/api` | Translate HTTP to and from Python. No business rules. |
 | `app/services` | The use cases: start a session, try on a garment, end a session. |
 | `app/domain` | Garments, sessions, errors, and the interfaces (`ports.py`). Knows nothing about HTTP, files or AI companies. |
-| `app/infrastructure` | The real implementations: JSON file, memory, FASHN. |
+| `app/infrastructure` | The real implementations: JSON file, memory, AI providers. |
 | `app/core` | Settings. |
 | `app/main.py` | Connects the pieces. |
 
@@ -34,7 +36,7 @@ Start reading at `services/fitting_service.py`. It is short and shows what the p
 
 | Pattern | Where | What it gives you |
 |---|---|---|
-| Strategy | `infrastructure/try_on` | Swap demo, FASHN or your own GPU with one setting |
+| Strategy | `infrastructure/try_on` | Swap demo, Hugging Face, your own graphics card or FASHN with one setting |
 | Factory | `try_on/factory.py` | One place decides which provider is used |
 | Repository | `json_garment_repository.py` | Move to PostgreSQL without changing the business rules |
 | Dependency injection | `main.py` | Tests use a fake AI, so they are fast and free |
@@ -71,7 +73,7 @@ State changes live in plain functions (`kioskMachine.ts`, `fittingState.ts`), so
 
 ## Common changes
 
-**Add another AI.** Write a class with a `name` and a `generate` method (see `TryOnProvider` in `ports.py`). Add it to `factory.py` and to the setting in `config.py`. If it sends photos to another company, update the text in `ConsentScreen.tsx`.
+**Add another AI.** Write a class with a `name` and a `generate` method (see `TryOnProvider` in `ports.py`). Add it to `factory.py` and to the setting in `config.py`. If it sends photos to another company, update `PHOTO_NOTICE` in `ConsentScreen.tsx`.
 
 **Move the catalogue to PostgreSQL.** Write a class with the methods of `GarmentRepository` and use it in `main.py`.
 
