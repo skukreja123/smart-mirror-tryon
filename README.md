@@ -57,7 +57,12 @@ Going back to a garment already tried in the same visit is instant and is not dr
 2. Edit `backend/data/garments.json`. `category` is `top`, `bottom` or `one_piece`.
 3. Restart the backend.
 
-The 10 garments and prices included are samples.
+The catalogue includes 20 samples with made-up names and prices:
+
+- 10 real photos (`photo-*.png`), for testing the AI. They come from the [Clothing dataset](https://github.com/alexeygrigorev/clothing-dataset-small), which is public domain (CC0). The backgrounds were removed.
+- 10 drawings, for testing the screens. The AI has little to work with there.
+
+Replace them all before you show the app to customers.
 
 ## Tests
 

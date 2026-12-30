@@ -7,7 +7,7 @@ def try_on(client, session_url, garment_id):
 
 def test_every_garment_has_an_image(client):
     garments = client.get("/api/garments").json()
-    assert len(garments) == 10
+    assert garments
     for garment in garments:
         assert client.get(garment["image_url"]).status_code == 200
 

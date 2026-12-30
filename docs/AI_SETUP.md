@@ -53,7 +53,7 @@ If it is slow, set `LOCAL_STEPS=20`.
 
 ## Garment photos
 
-The sample garments are drawings, so the AI has little to work with. For a fair test use real photos: one garment, laid flat or hung up, plain background, nobody wearing it.
+For a first test, pick one of the 10 real photos at the start of the rail. The other samples are drawings, so the AI has little to work with. For your own garments, use: one garment, laid flat or hung up, plain background, nobody wearing it.
 
 ## Licence, if you sell this
 
