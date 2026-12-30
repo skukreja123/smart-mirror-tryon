@@ -29,10 +29,19 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
 
 export async function loadShop(): Promise<Shop> {
   const [garments, health] = await Promise.all([request('/garments'), request('/health')])
+  const { provider, sample_person } = (await health.json()) as {
+    provider: string
+    sample_person: boolean
+  }
   return {
     garments: (await garments.json()) as Garment[],
-    provider: ((await health.json()) as { provider: string }).provider,
+    provider,
+    hasSamplePerson: sample_person,
   }
+}
+
+export async function loadSamplePerson(): Promise<Blob> {
+  return (await request('/sample-person')).blob()
 }
 
 /** Uploads the photo and returns the new session's id. */

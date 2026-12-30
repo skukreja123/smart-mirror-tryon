@@ -1,6 +1,6 @@
 interface Props {
   /** The button to press on the remote. */
-  remoteKey: 'OK' | 'Back'
+  remoteKey: 'OK' | 'Back' | 'Down'
   label: string
   onPress: () => void
   disabled?: boolean

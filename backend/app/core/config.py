@@ -26,6 +26,9 @@ class Settings(BaseSettings):
     max_try_ons_per_session: int = Field(default=15, ge=1)
     session_idle_seconds: int = Field(default=300, ge=30)
 
+    sample_person: bool = True
+    sample_person_file: Path = BACKEND_DIR / "data" / "sample-person.jpg"
+
     catalogue_file: Path = BACKEND_DIR / "data" / "garments.json"
     garment_images_dir: Path = BACKEND_DIR / "data" / "images"
     frontend_dist_dir: Path = BACKEND_DIR.parent / "frontend" / "dist"

@@ -1,4 +1,8 @@
+from fastapi.testclient import TestClient
+
+from app.core.config import Settings
 from app.domain.errors import PersonNotVisible
+from app.main import create_app
 
 
 def try_on(client, session_url, garment_id):
@@ -58,3 +62,16 @@ def test_a_file_that_is_not_a_photo_is_refused(client):
     response = client.post("/api/sessions", files={"photo": b"not a photo"})
     assert response.status_code == 422
     assert response.json()["code"] == "invalid_photo"
+
+
+def test_sample_person_can_be_dressed_like_a_customer(client):
+    assert client.get("/api/health").json()["sample_person"] is True
+    photo = client.get("/api/sample-person").content
+    session = client.post("/api/sessions", files={"photo": photo}).json()
+    assert try_on(client, f"/api/sessions/{session['id']}", "tee-white").status_code == 200
+
+
+def test_sample_person_can_be_turned_off(provider):
+    client = TestClient(create_app(Settings(_env_file=None, sample_person=False), provider))
+    assert client.get("/api/health").json()["sample_person"] is False
+    assert client.get("/api/sample-person").status_code == 404

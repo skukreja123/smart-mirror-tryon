@@ -3,6 +3,7 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request, Response, UploadFile, status
+from fastapi.responses import FileResponse
 
 from app.api.schemas import GarmentOut, HealthOut, SessionOut, TryOnIn
 from app.domain.errors import InvalidPhoto
@@ -22,7 +23,18 @@ Fitting = Annotated[FittingService, Depends(get_fitting_service)]
 
 @router.get("/health")
 def health(request: Request) -> HealthOut:
-    return HealthOut(status="ok", provider=request.app.state.provider_name)
+    return HealthOut(
+        status="ok",
+        provider=request.app.state.provider_name,
+        sample_person=request.app.state.sample_person_file is not None,
+    )
+
+
+@router.get("/sample-person", response_class=FileResponse)
+def sample_person(request: Request) -> Response:
+    """A stand-in for the customer, for testing without a camera."""
+    file = request.app.state.sample_person_file
+    return FileResponse(file) if file else Response(status_code=status.HTTP_404_NOT_FOUND)
 
 
 @router.get("/garments")

@@ -33,7 +33,7 @@ Open http://localhost:5173 and allow the camera. Stand far enough back that your
 | Remote | Keyboard | What it does |
 |---|---|---|
 | Left, Right | Arrow keys | Move along the clothes rail |
-| Up, Down | Arrow keys | Change between everything, tops and bottoms |
+| Up, Down | Arrow keys | Change between everything, tops and bottoms. Down also picks the sample person on the camera screen |
 | OK | Enter or Space | Start, take the photo, try on |
 | Back | Esc or Backspace | Go back, or finish |
 
@@ -50,6 +50,12 @@ Set `TRY_ON_PROVIDER` in `backend/.env` to one of these, then restart the backen
 [docs/AI_SETUP.md](docs/AI_SETUP.md) has the steps for each one. Git ignores `.env`, so your keys stay off GitHub.
 
 Going back to a garment already tried in the same visit is instant and is not drawn again.
+
+## Test without a camera
+
+On the camera screen press Down, or click "Use sample person". The app continues as if that person were the customer. In a shop, set `SAMPLE_PERSON=false` in `backend/.env` to hide it.
+
+The photo is the example that comes with [FASHN VTON 1.5](https://github.com/fashn-AI/fashn-vton-1.5) (Apache 2.0). The person is sitting, so demo mode puts the clothes in slightly the wrong place. The real AI finds the body by itself.
 
 ## Use your own clothes
 

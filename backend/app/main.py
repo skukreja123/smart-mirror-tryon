@@ -35,6 +35,7 @@ def create_app(settings: Settings | None = None, provider: TryOnProvider | None 
 
     app = FastAPI(title="Smart Mirror Try-On", lifespan=lifespan)
     app.state.provider_name = provider.name
+    app.state.sample_person_file = settings.sample_person_file if settings.sample_person else None
     app.state.fitting_service = FittingService(
         garments=JsonGarmentRepository(settings.catalogue_file, settings.garment_images_dir),
         sessions=sessions,

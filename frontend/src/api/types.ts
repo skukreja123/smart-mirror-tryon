@@ -13,4 +13,6 @@ export interface Shop {
   garments: Garment[]
   /** The AI in use: "demo", "huggingface", "local" or "fashn". Decides what the consent screen must say. */
   provider: string
+  /** Whether the camera screen offers a sample person, for testing. */
+  hasSamplePerson: boolean
 }

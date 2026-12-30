@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { endSession, startSession, toMessage } from '../../api/client'
+import { endSession, loadSamplePerson, startSession, toMessage } from '../../api/client'
 import type { Customer } from '../../app/kioskMachine'
 import { ActionButton } from '../../components/ActionButton'
 import { useIdleTimeout } from '../../hooks/useIdleTimeout'
@@ -11,12 +11,13 @@ import { useCamera } from './useCamera'
 const COUNTDOWN_FROM = 3
 
 interface Props {
+  hasSamplePerson: boolean
   onAccepted: (customer: Customer) => void
   onExit: () => void
 }
 
 /** Pose, count down, then keep the photo or take another. */
-export function CaptureScreen({ onAccepted, onExit }: Props) {
+export function CaptureScreen({ hasSamplePerson, onAccepted, onExit }: Props) {
   const { videoRef, status, takePhoto } = useCamera()
   const [countdown, setCountdown] = useState<number | null>(null)
   const [photo, setPhoto] = useState<Blob | null>(null)
@@ -45,6 +46,11 @@ export function CaptureScreen({ onAccepted, onExit }: Props) {
     setCountdown(COUNTDOWN_FROM)
   }
 
+  const pickSamplePerson = () => {
+    setError(null)
+    loadSamplePerson().then(setPhoto, (reason) => setError(toMessage(reason)))
+  }
+
   const retake = () => {
     setPhoto(null)
     setError(null)
@@ -66,6 +72,8 @@ export function CaptureScreen({ onAccepted, onExit }: Props) {
 
   const busy = countdown !== null || uploading
   const canPose = status === 'ready' && !photo && !busy
+  // Works without a camera too, so it does not wait for one.
+  const canPickSample = hasSamplePerson && !photo && !busy
   const ok = photo ? acceptPhoto : beginCountdown
   const okEnabled = photo ? !busy : canPose
   const back = photo ? retake : onExit
@@ -73,6 +81,7 @@ export function CaptureScreen({ onAccepted, onExit }: Props) {
   useRemoteControl({
     ok: () => okEnabled && void ok(),
     back: () => !uploading && back(),
+    down: () => canPickSample && pickSamplePerson(),
   })
   useIdleTimeout(onExit, busy)
 
@@ -113,6 +122,9 @@ export function CaptureScreen({ onAccepted, onExit }: Props) {
             onPress={back}
             disabled={uploading}
           />
+          {canPickSample && (
+            <ActionButton remoteKey="Down" label="Use sample person" onPress={pickSamplePerson} />
+          )}
         </div>
       </section>
     </main>

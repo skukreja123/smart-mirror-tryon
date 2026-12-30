@@ -49,6 +49,7 @@ export function App() {
     case 'capture':
       return (
         <CaptureScreen
+          hasSamplePerson={shop.hasSamplePerson}
           onAccepted={(customer) => dispatch({ type: 'photoAccepted', customer })}
           onExit={exit}
         />

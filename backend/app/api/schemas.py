@@ -8,6 +8,7 @@ from app.domain.models import Category, Garment
 class HealthOut(BaseModel):
     status: str
     provider: str
+    sample_person: bool
 
 
 class GarmentOut(BaseModel):
